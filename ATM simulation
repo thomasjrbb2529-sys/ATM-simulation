@@ -1,0 +1,96 @@
+Accounts=["Joshua",]
+Balance=[100,]
+Acc_no=[0,]
+password=[1111,]
+def menu():
+    print("""------WELCOME TO BANK OF BUNDA---------
+    1) BALANCE
+    2) WITHDRAW
+    3) DEPOSIT
+    4) OPEN AN ACCOUNT
+-----------------------xxxx-----------------------""")
+    user=input("Enter NO (1-4): ")
+    if user == "1":
+        balance()
+    elif user == "2":
+        withdraw()
+    elif user == "3":
+        deposit()
+    elif user == "4":
+        open_acc()
+    else: 
+        print("Choose a valid option")
+        menu()
+def balance():
+    user_acc=input("Enter your account name: ")
+    if user_acc not in Accounts:
+        print("THIS ACCOUNT DOESN'T EXIST")
+        menu()
+    else:
+        user_acc_no=int(input("Enter your account no: "))
+        passw=int(input("Enter your password:"))
+        if passw == password[user_acc_no]:
+            print("Logged in!")
+        else:
+            print("Wrong password!")
+            menu()
+        print("YOUR ACCOUNT BALANCE IS:",Balance[user_acc_no],"$")
+    menu()
+def withdraw():
+    user_acc=input("Enter your account name: ")
+    if user_acc not in Accounts:
+        print("THIS ACCOUNT DOESN'T EXIST")
+        menu()
+    else:
+        user_acc_no=int(input("Enter your account no: "))
+        passw=int(input("Enter your password:"))
+        if passw == password[user_acc_no]:
+            print("Logged in!")
+        else:
+            print("Wrong password!")
+            menu()
+        user_amt=float(input("Enter the amount you want to withdraw:"))
+        idx = Acc_no.index(user_acc_no)
+        if user_amt > float(Balance[idx]):
+            print("INSUFFICIENT FUNDS!")
+        else:
+            Balance[idx] = float(Balance[idx]) - user_amt
+            print("WITHDRAWAL SUCCESSFUL! NEW BALANCE:",Balance[idx],"$")
+    menu()
+def deposit():
+    user_acc=input("Enter your account name: ")
+    if user_acc not in Accounts:
+        print("THIS ACCOUNT DOESN'T EXIST")
+        menu()
+    else:
+        user_acc_no=int(input("Enter your account no: "))
+        passw=int(input("Enter your password:"))
+        if passw == password[user_acc_no]:
+            print("Logged in!")
+        else:
+            print("Wrong password!")
+            menu()
+        user_amt=float(input("Enter the amount you want to deposit:"))
+        idx = Acc_no.index(user_acc_no)
+        Balance[idx] = float(Balance[idx]) + user_amt
+        print("DEPOSIT SUCCESSFUL! NEW BALANCE:",Balance[idx],"$")
+    menu()
+def open_acc():
+    acc_name=input("Enter account name:")
+    if acc_name in Accounts:
+        print("This account already exists!")
+        menu()
+    else:
+        Accounts.append(acc_name)
+        acc_no = len(Acc_no) 
+        Acc_no.append(acc_no)
+        Balance.append(0)     
+        pasw = int(input("Create a 4-digit password: "))
+        password.append(pasw)
+        print("Your account no is", acc_no)
+        print("YOUR ACCOUNT HAS BEEN CREATED SUCCESSFULLY!")
+        menu()
+    menu()    
+    
+        
+menu()
